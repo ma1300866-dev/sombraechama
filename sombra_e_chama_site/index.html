@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Melhor hamburgueria da cidade. Sabor autêntico, ingredientes selecionados e ambiente moderno.">
+    <title>Sombra & Chama | Hamburgueria Artesanal</title>
+    
+    <!-- Importando fonte moderna do Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- VARIÁVEIS E RESET --- */
+        :root {
+            --primary-color: #ff9f1c; /* Laranja vibrante */
+            --primary-hover: #e08e18;
+            --bg-dark: #121212;       /* Fundo principal */
+            --bg-card: #1e1e1e;       /* Fundo dos cards */
+            --bg-footer: #0a0a0a;
+            --text-light: #f4f4f4;    /* Branco suave */
+            --text-gray: #b0b0b0;     /* Cinza para textos secundários */
+            --transition: all 0.3s ease;
+            --container-width: 1200px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            /* Impede que o título da seção fique escondido atrás do header fixo */
+            scroll-padding-top: 80px; 
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- UTILITÁRIOS --- */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: #000;
+            padding: 12px 30px;
+            font-weight: 700;
+            border-radius: 4px;
+            transition: var(--transition);
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 159, 28, 0.4);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: #000;
+        }
+
+        /* Estilo da Aba Ativa */
+        .tab-btn.active {
+            background-color: var(--primary-color);
+            color: #000;
+            border-color: var(--primary-color);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: rgba(18, 18, 18, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Cart Icon */
+        .cart-icon-wrapper {
+            position: relative;
+            cursor: pointer;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            margin-left: 20px;
+            transition: var(--transition);
+        }
+
+        .cart-icon-wrapper:hover {
+            color: var(--primary-color);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--primary-color);
+            color: #000;
+            font-size: 0.7rem;
+            font-weight: 800;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Menu Mobile Toggle */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background-color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        /* --- HERO SECTION (SEPARADA COM SOMBRA E SETA) --- */
+        #hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            /* Fundo atualizado com a imagem do hambúrguer duplo e queijo */
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://z-cdn-media.chatglm.cn/files/bc057456-5541-4a39-bb11-624f0d7fca6b.png?auth_key=1868229547-53e4f746b61849e1a2cc2f9e4394f9c0-0-3e11aa17e1c87436d3879f85a81d0e2e');
+            background-size: cover;
+            background-position: center;
+            /* Adiciona sombra para separar do cardápio */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+            position: relative;
+            z-index: 10;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            animation: fadeIn 1.5s ease;
+            padding-bottom: 60px; /* Espaço extra para não colar com a seta */
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-color);
+            display: block;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+        }
+
+        /* Seta de Scroll */
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--primary-color);
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            z-index: 11;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0) translateX(-50%);}
+            40% {transform: translateY(-10px) translateX(-50%);}
+            60% {transform: translateY(-5px) translateX(-50%);}
+        }
+
+        /* --- CARDÁPIO (COM ABAS) --- */
+        #menu {
+            background-color: var(--bg-dark);
+            /* O scroll-padding-top no html cuida do espaçamento visível */
+        }
+
+        /* Container dos botões de filtro */
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 2px solid var(--text-gray);
+            color: var(--text-gray);
+            padding: 10px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Oswald', sans-serif;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        /* Conteúdo das Abas */
+        .menu-content {
+            display: none; /* Esconde tudo por padrão */
+            animation: fadeIn 0.5s ease;
+        }
+
+        .menu-content.active-content {
+            display: grid; /* Mostra se tiver a classe active */
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 3px solid var(--primary-color);
+        }
+
+        .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-price {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .card-desc {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .card-footer {
+            margin-top: auto;
+        }
+
+        .btn-full {
+            width: 100%;
+            text-align: center;
+        }
+
+        /* --- SOBRE --- */
+        #sobre {
+            background-color: var(--bg-card);
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-gray);
+            margin-bottom: 15px;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            border-radius: 12px;
+            box-shadow: -15px 15px 0 var(--primary-color);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--bg-footer);
+            padding: 60px 0 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-col p, .footer-col a {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .footer-col a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background-color: var(--primary-color);
+            color: #000;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #555;
+            font-size: 0.8rem;
+        }
+
+        /* --- CARRINHO / CHECKOUT (MODAL) --- */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .cart-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .cart-sidebar {
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--bg-card);
+            height: 100%;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.5);
+        }
+
+        .cart-overlay.open .cart-sidebar {
+            transform: translateX(0);
+        }
+
+        .cart-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--bg-dark);
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .cart-item-info h4 {
+            font-size: 1rem;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .cart-item-info span {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .remove-item {
+            background: none;
+            border: none;
+            color: #ff4d4d;
+            cursor: pointer;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .cart-empty-msg {
+            text-align: center;
+            color: var(--text-gray);
+            margin-top: 50px;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            background-color: var(--bg-dark);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-family: 'Oswald', sans-serif;
+        }
+
+        /* --- FORMULÁRIO DE CHECKOUT --- */
+        .checkout-form {
+            padding: 20px;
+            background-color: rgba(255,255,255,0.03);
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--bg-dark);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .payment-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .payment-option {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .payment-option.selected {
+            background-color: var(--primary-color);
+            color: #000;
+            border-color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        /* --- TELA DE SUCESSO / RASTREIO --- */
+        .order-tracking-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-dark);
+            z-index: 3000;
+            display: none; /* Escondido por padrão */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .tracking-container {
+            background-color: var(--bg-card);
+            padding: 40px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid var(--primary-color);
+            box-shadow: 0 0 30px rgba(255, 159, 28, 0.2);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .success-icon {
+            color: #25D366; /* WhatsApp Green */
+            font-size: 4rem;
+            margin-bottom: 20px;
+        }
+
+        .tracking-steps {
+            display: flex;
+            justify-content: space-between;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .tracking-steps::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: rgba(255,255,255,0.1);
+            z-index: 0;
+        }
+
+        .step {
+            position: relative;
+            z-index: 1;
+            background-color: var(--bg-card);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-gray);
+            font-size: 0.8rem;
+            transition: var(--transition);
+        }
+
+        .step.active {
+            background-color: var(--primary-color);
+            color: #000;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px var(--primary-color);
+        }
+
+        .step-label {
+            position: absolute;
+            top: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            white-space: nowrap;
+            color: var(--text-gray);
+        }
+
+        .btn-close-tracking {
+            margin-top: 20px;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        /* --- MEDIA QUERIES (RESPONSIVIDADE) --- */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .menu-toggle {
+                display: flex;
+                z-index: 1001;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: var(--bg-card);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                box-shadow: -5px 0 15px rgba(0,0,0,0.5);
+                transition: var(--transition);
+                z-index: 1000;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-image {
+                order: -1;
+                margin-bottom: 20px;
+            }
+
+            .about-image img {
+                box-shadow: none;
+                border: 3px solid var(--primary-color);
+            }
+
+            .menu-toggle.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+            .menu-toggle.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+            .menu-toggle.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            .cart-sidebar {
+                max-width: 100%;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">SOMBRA<span>&</span>CHAMA</a>
+            
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="#hero" class="nav-link" onclick="closeMenu()">Início</a></li>
+                    <li><a href="#menu" class="nav-link" onclick="closeMenu()">Cardápio</a></li>
+                    <li><a href="#sobre" class="nav-link" onclick="closeMenu()">Sobre</a></li>
+                    <li><a href="#contato" class="nav-link" onclick="closeMenu()">Contato</a></li>
+                </ul>
+            </nav>
+
+            <div style="display: flex; align-items: center;">
+                <!-- Ícone do Carrinho -->
+                <div class="cart-icon-wrapper" onclick="toggleCart()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                    <span class="cart-count" id="cart-count">0</span>
+                </div>
+
+                <div class="menu-toggle" id="menu-toggle" style="margin-left: 15px;">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO SECTION (SEPARADA COM SOMBRA) -->
+        <section id="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>MAIS QUE UM HAMBÚRGUER. <span>UMA EXPERIÊNCIA.</span></h1>
+                    <p>Descubra o equilíbrio perfeito entre carne suculenta, queijo derretido e o molho secreto que define nossa assinatura.</p>
+                    <a href="#menu" class="btn">Ver Cardápio</a>
+                </div>
+            </div>
+            
+            <!-- Seta de Scroll (Indicador visual de separação) -->
+            <a href="#menu" class="scroll-down">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
+            </a>
+        </section>
+
+        <!-- CARDÁPIO COM ABAS -->
+        <section id="menu">
+            <div class="container">
+                <h2 class="section-title">Nosso Cardápio</h2>
+                <p class="section-subtitle">Escolha sua categoria</p>
+
+                <!-- Botões das Abas -->
+                <div class="menu-tabs">
+                    <button class="tab-btn active" onclick="openTab(event, 'hamburguers')">Hambúrgueres</button>
+                    <button class="tab-btn" onclick="openTab(event, 'porcoes')">Porções</button>
+                    <button class="tab-btn" onclick="openTab(event, 'bebidas')">Bebidas</button>
+                </div>
+
+                <!-- CONTEÚDO: HAMBÚRGUERES -->
+                <div id="hamburguers" class="menu-content active-content">
+                    <!-- Classic Smash -->
+                    <article class="menu-card">
+                        <img src="https://z-cdn-media.chatglm.cn/files/bc057456-5541-4a39-bb11-624f0d7fca6b.png?auth_key=1868229547-53e4f746b61849e1a2cc2f9e4394f9c0-0-3e11aa17e1c87436d3879f85a81d0e2e" alt="Classic Smash" class="card-img">
+                        <div class="card-body">
+                            <h3 class="card-title">Classic Smash <span class="card-price">R$ 28,00</span></h3>
+                            <p class="card-desc">Dois blends de 80g smashed, queijo cheddar inglês, cebola crocante e pão brioche.</p>
+                            <div class="card-footer">
+                                <button class="btn btn-full" onclick="addToCart('Classic Smash', 28.00)">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Inferno -->
+                    <article class="menu-card">
+                        <img src="https://z-cdn-media.chatglm.cn/files/71718996-5b49-4d0d-a206-8271e24b5058.jpeg?auth_key=1868230189-371ca967fa0e48869470992285ce35c8-0-55b4bc3df4566dfce5005c05a6d7cbcd" alt="Inferno" class="card-img">
+                        <div class="card-body">
+                            <h3 class="card-title">Inferno <span class="card-price">R$ 32,00</span></h3>
+                            <p class="card-desc">Blend de 160g, queijo provolone, bacon em tiras, molho sriracha e picles fresco.</p>
+                            <div class="card-footer">
+                                <button class="btn btn-full" onclick="addToCart('Inferno', 32.00)">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Double Cheddar -->
+                    <article class="menu-card">
+                        <img src="https://z-cdn-media.chatglm.cn/files/71718996-5b49-4d0d-a206-8271e24b5058.jpeg?auth_key=1868230189-371ca967fa0e48869470992285ce35c8-0-55b4bc3df4566dfce5005c05a6d7cbcd" alt="Double Cheddar" class="card-img">
+                        <div class="card-body">
+                            <h3 class="card-title">Double Cheddar <span class="card-price">R$ 35,00</span></h3>
+                            <p class="card-desc">Dois blends de 100g, duplo cheddar cremoso, maionese defumada, cebola roxa e batata palha crocante.</p>
+                            <div class="card-footer">
+                                <button class="btn btn-full" onclick="addToCart('Double Cheddar', 35.00)">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- CONTEÚDO: PORÇÕES -->
+                <div id="porcoes" class="menu-content">
+                    <article class="menu-card">
+                        <img src="https://z-cdn-media.chatglm.cn/files/f014072c-36a7-4072-875d-47f410c98e0a.jpg?auth_key=1868230331-92398b46f2734339a037908d1d77a5c3-0-499d1b2ed24d0f7e503268a291d2d2a1" alt="Batatas Rústicas" class="card-img">
+                        <div class="card-body">
+                            <h3 class="card-title">Batatas Rústicas <span class="card-price">R$ 22,00</span></h3>
+                            <p class="card-desc">Batatas cortadas à mão, fritas na hora e temperadas com sal e ervas finas. Acompanha maionese da casa.</p>
+                            <div class="card-footer">
+                                <button class="btn btn-full" onclick="addToCart('Batatas Rústicas', 22.00)">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="menu-card">
+                        <img src="https://z-cdn-media.chatglm.cn/files/77377024-6290-441a-93ce-3a77e9a69918.jpg?auth_key=1868230289-b4a7c970a3bd47c092e2316e9e2d8b6c-0-6a8669c5f4f295d501f8e4e5c251b565" alt="Onion Rings" class="card-img">
+                        <div class="card-body">
+                            <h3 class="card-title">Onion Rings <span class="card-price">R$ 25,00</span></h3>
+                            <p class="card-desc">Anéis de cebola empanados com farinha panko e ervas, super crocantes. Acompanha molho barbecue.</p>
+                            <div class="card-footer">
+                                <button class="btn btn-full" onclick="addToCart('Onion Rings', 25.00)">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="menu-card">
+                        <img src="https://picsum.photos/seed/nuggets/400/300" alt="Nuggets de Frango" class="card-img">
+                        <div class="card-body">
+                            <h3 class="card-title">Nuggets (12 un) <span class="card-price">R$ 28,00</span></h3>
+                            <p class="card-desc">Crocantes por fora e suculentos por dentro. Acompanha três molhos: cheddar, barbecue e honey mustard.</p>
+                            <div class="card-footer">
+                                <button class="btn btn-full" onclick="addToCart('Nuggets', 28.00)">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- CONTEÚDO: BEBIDAS -->
+                <div id="bebidas" class="menu-content">
+                    <article class="menu-card">
+                        <img src="https://z-cdn-media.chatglm.cn/files/c8545848-6095-4a39-98ad-c0f6c5b8f26c.png?auth_key=1868230201-386578921861261295a01f1e5363811d-0-440e3226c2e321c5b5189776635d530b" alt="Refrigerante" class="card-img">
+                        <div class="card-body">
+                            <h3 class="card-title">Refrigerante <span class="card-price">R$ 6,00</span></h3>
+                            <p class="card-desc">Coca-Cola, Guaraná, Sprite ou Fanta (Lata 350ml).</p>
+                            <div class="card-footer">
+                                <button class="btn btn-full" onclick="addToCart('Refrigerante', 6.00)">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="menu-card">
+                        <img src="https://picsum.photos/seed/beer/400/300" alt="Cerveja Artesanal" class="card-img">
+                        <div class="card-body">
+                            <h3 class="card-title">Cerveja IPA <span class="card-price">R$ 18,00</span></h3>
+                            <p class="card-desc">Long neck IPA artesanal, notas cítricas e amargor equilibrado. Harmonização perfeita com hambúrguer.</p>
+                            <div class="card-footer">
+                                <button class="btn btn-full" onclick="addToCart('Cerveja IPA', 18.00)">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="menu-card">
+                        <img src="https://picsum.photos/seed/juice/400/300" alt="Suco Natural" class="card-img">
+                        <div class="card-body">
+                            <h3 class="card-title">Suco Natural <span class="card-price">R$ 10,00</span></h3>
+                            <p class="card-desc">Laranja ou Limão. Feitos na hora, sem conservantes.</p>
+                            <div class="card-footer">
+                                <button class="btn btn-full" onclick="addToCart('Suco Natural', 10.00)">Adicionar</button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO SOBRE -->
+        <section id="sobre">
+            <div class="container">
+                <div class="about-container">
+                    <div class="about-text">
+                        <h2>A ARTE DA BRASA</h2>
+                        <p>Fundada em 2018, a <strong>Sombra & Chama</strong> nasceu da paixão por reunir amigos ao redor de uma boa mesa. Acreditamos que um hambúrguer não é apenas comida rápida, é gastronomia.</p>
+                        <p>Selecionamos apenas carnes angus nobres, vegetais orgânicos da região e molhos produzidos diariamente em nossa cozinha. Não utilizamos processados ou conservantes artificiais.</p>
+                        <p>O ambiente foi pensado para ser minimalista e focado no que importa: o sabor e a sua boa conversa.</p>
+                        <a href="#contato" class="btn">Saiba Onde Estamos</a>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://picsum.photos/seed/chef/600/400" alt="Chef preparando hambúrguer">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE CONTATO / CTA -->
+        <section id="contato">
+            <div class="container cta-content">
+                <h2>ESTÁ COM FOME?</h2>
+                <p style="color: #ddd; font-size: 1.1rem;">Peça agora e receba no conforto da sua casa ou venha nos visitar!</p>
+                <a href="#menu" class="btn whatsapp-btn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.8 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                    </svg>
+                    Fazer Pedido
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- CARRINHO SIDEBAR / CHECKOUT -->
+    <div class="cart-overlay" id="cart-overlay">
+        <div class="cart-sidebar">
+            <div class="cart-header">
+                <h3>Seu Pedido</h3>
+                <button class="close-cart" onclick="toggleCart()">&times;</button>
+            </div>
+            
+            <div class="cart-items" id="cart-items">
+                <!-- Itens serão inseridos via JS -->
+                <p class="cart-empty-msg">Seu carrinho está vazio.</p>
+            </div>
+
+            <!-- Formulário de Checkout -->
+            <div class="checkout-form" id="checkout-form" style="display: none;">
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <input type="text" class="form-control" placeholder="Seu nome">
+                </div>
+                <div class="form-group">
+                    <label>Endereço de Entrega</label>
+                    <input type="text" class="form-control" value="Rua do Sabor, 123 – Centro, Bairro Gourmet – Cidade do Burger / SP">
+                </div>
+                <div class="form-group">
+                    <label>Forma de Pagamento</label>
+                    <div class="payment-options">
+                        <div class="payment-option" onclick="selectPayment(this, 'Cartão')">Cartão</div>
+                        <div class="payment-option" onclick="selectPayment(this, 'PIX')">PIX</div>
+                        <div class="payment-option" onclick="selectPayment(this, 'Dinheiro')">Dinheiro</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cart-total-price">R$ 0,00</span>
+                </div>
+                <button id="btn-checkout" class="btn btn-full" style="display: none;" onclick="processPayment()">Finalizar Pedido</button>
+                <p id="cart-hint" style="text-align: center; font-size: 0.8rem; color: #666;">Adicione itens para continuar</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- TELA DE RASTREAMENTO / SUCESSO -->
+    <div class="order-tracking-overlay" id="tracking-overlay">
+        <div class="tracking-container">
+            <div class="success-icon">
+                <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <h2>Pedido Confirmado!</h2>
+            <p style="color: var(--text-gray); margin-bottom: 20px;">Obrigado por pedir na Sombra & Chama.</p>
+            
+            <div style="text-align: left; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 4px; margin-bottom: 20px; font-size: 0.9rem;">
+                <strong>Pagamento:</strong> <span id="selected-payment-method">Cartão</span><br>
+                <strong>Entrega:</strong> Rua do Sabor, 123...
+            </div>
+
+            <div class="tracking-steps">
+                <div class="step active">
+                    <span>1</span>
+                    <div class="step-label">Recebido</div>
+                </div>
+                <div class="step active">
+                    <span>2</span>
+                    <div class="step-label">Preparando</div>
+                </div>
+                <div class="step" id="step-3">
+                    <span>3</span>
+                    <div class="step-label">Saiu</div>
+                </div>
+                <div class="step" id="step-4">
+                    <span>4</span>
+                    <div class="step-label">Entregue</div>
+                </div>
+            </div>
+
+            <p style="font-size: 0.8rem; color: var(--primary-color);">Tempo estimado: 35-45 min</p>
+            <button class="btn btn-full btn-close-tracking" onclick="closeTracking()">Fechar</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <a href="#" class="logo">SOMBRA<span>&</span>CHAMA</a>
+                    <p style="margin-top: 15px;">A melhor experiência em hambúrgueres artesanais. Sabor autêntico em cada mordida.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Links Rápidos</h3>
+                    <a href="#hero">Início</a>
+                    <a href="#menu">Cardápio</a>
+                    <a href="#sobre">Sobre Nós</a>
+                    <a href="#contato">Fale Conosco</a>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Contato</h3>
+                    <p>Rua do Sabor, 123 – Centro</p>
+                    <p>Bairro Gourmet – Cidade do Burger / SP</p>
+                    <p>(11) 99999-9999</p>
+                    <p>contato@sombraechama.com.br</p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Siga-nos</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-icon" aria-label="Instagram">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="social-icon" aria-label="Facebook">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2023 Sombra & Chama Hamburgueria. Todos os direitos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT PARA LÓGICA DE LOJA E RASTREAMENTO -->
+    <script>
+        // --- Variáveis do Carrinho ---
+        let cart = [];
+        let selectedPayment = '';
+
+        // --- Lógica do Menu Mobile ---
+        const menuToggle = document.getElementById('menu-toggle');
+        const navMenu = document.getElementById('nav-menu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+
+        function closeMenu() {
+            if (window.innerWidth <= 768) {
+                navMenu.classList.remove('active');
+                menuToggle.classList.remove('active');
+            }
+        }
+
+        // --- Lógica das Abas (Tabs) ---
+        function openTab(evt, categoryName) {
+            const tabContent = document.getElementsByClassName("menu-content");
+            for (let i = 0; i < tabContent.length; i++) {
+                tabContent[i].style.display = "none";
+                tabContent[i].classList.remove("active-content");
+            }
+
+            const tabLinks = document.getElementsByClassName("tab-btn");
+            for (let i = 0; i < tabLinks.length; i++) {
+                tabLinks[i].classList.remove("active");
+            }
+
+            const activeTab = document.getElementById(categoryName);
+            activeTab.style.display = "grid";
+            setTimeout(() => {
+                activeTab.classList.add("active-content");
+            }, 10);
+            
+            evt.currentTarget.classList.add("active");
+        }
+
+        // --- Lógica do Carrinho ---
+        function toggleCart() {
+            const overlay = document.getElementById('cart-overlay');
+            overlay.classList.toggle('open');
+            document.body.style.overflow = overlay.classList.contains('open') ? 'hidden' : 'auto';
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name, price });
+            updateCartUI();
+            
+            // Feedback visual simples
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = "Adicionado!";
+            btn.style.backgroundColor = "#25D366";
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.backgroundColor = "";
+            }, 1000);
+
+            // Abre o carrinho automaticamente na primeira adição
+            if (cart.length === 1) {
+                setTimeout(() => {
+                    const overlay = document.getElementById('cart-overlay');
+                    if(!overlay.classList.contains('open')) toggleCart();
+                }, 500);
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total-price');
+            const checkoutForm = document.getElementById('checkout-form');
+            const btnCheckout = document.getElementById('btn-checkout');
+            const cartHint = document.getElementById('cart-hint');
+
+            cartCount.innerText = cart.length;
+
+            // Calcular Total
+            let total = cart.reduce((acc, item) => acc + item.price, 0);
+            cartTotal.innerText = total.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+
+            // Renderizar Itens
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="cart-empty-msg">Seu carrinho está vazio.</p>';
+                checkoutForm.style.display = 'none';
+                btnCheckout.style.display = 'none';
+                cartHint.style.display = 'block';
+            } else {
+                cartItemsContainer.innerHTML = '';
+                cart.forEach((item, index) => {
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'cart-item';
+                    itemEl.innerHTML = `
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <span>${item.price.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</span>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${index})">Remover</button>
+                    `;
+                    cartItemsContainer.appendChild(itemEl);
+                });
+                checkoutForm.style.display = 'block';
+                btnCheckout.style.display = 'block';
+                cartHint.style.display = 'none';
+            }
+        }
+
+        function selectPayment(element, method) {
+            // Remove active class from all
+            document.querySelectorAll('.payment-option').forEach(el => el.classList.remove('selected'));
+            // Add to clicked
+            element.classList.add('selected');
+            selectedPayment = method;
+        }
+
+        // --- Simulação de Checkout e Pagamento ---
+        function processPayment() {
+            if (!selectedPayment) {
+                alert("Por favor, selecione uma forma de pagamento.");
+                return;
+            }
+
+            const btn = document.getElementById('btn-checkout');
+            btn.innerText = "Processando...";
+            btn.disabled = true;
+
+            // Simula tempo de processamento do pagamento
+            setTimeout(() => {
+                toggleCart(); // Fecha carrinho
+                showTracking(); // Abre tela de sucesso
+                btn.innerText = "Finalizar Pedido";
+                btn.disabled = false;
+                
+                // Limpa carrinho (opcional, mas realista)
+                // cart = [];
+                // updateCartUI();
+            }, 1500);
+        }
+
+        // --- Tela de Rastreamento ---
+        function showTracking() {
+            document.getElementById('selected-payment-method').innerText = selectedPayment;
+            const overlay = document.getElementById('tracking-overlay');
+            overlay.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+
+            // Simula o progresso da entrega
+            setTimeout(() => {
+                document.getElementById('step-3').classList.add('active');
+            }, 3000); // Saiu para entrega após 3s
+            
+            setTimeout(() => {
+                document.getElementById('step-4').classList.add('active');
+            }, 6000); // Chegou após 6s
+        }
+
+        function closeTracking() {
+            const overlay = document.getElementById('tracking-overlay');
+            overlay.style.display = 'none';
+            document.body.style.overflow = 'auto';
+            
+            // Reinicia animação para o próximo pedido
+            document.getElementById('step-3').classList.remove('active');
+            document.getElementById('step-4').classList.remove('active');
+            
+            // Limpa o carrinho para "fechar" o ciclo da venda
+            cart = [];
+            updateCartUI();
+        }
+    </script>
+</body>
+</html>

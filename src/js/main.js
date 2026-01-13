@@ -1,0 +1,1 @@
+// Cole aqui todo o JavaScript que estava dentro da tag <script>
